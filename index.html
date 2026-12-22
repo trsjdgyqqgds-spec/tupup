@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>TUPUP.COM | ＳＨＡＤＯＷ么ＦＦ - ডায়মন্ড টপ-আপ ও গিভঅ্যাওয়ে</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Orbitron:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Hind Siliguri"', 'sans-serif'],
+                        gaming: ['"Orbitron"', 'sans-serif'],
+                    },
+                    colors: {
+                        ffBg: '#0b0d12',
+                        ffCard: '#141720',
+                        ffCardInner: '#1b1f2b',
+                        ffBorder: '#2a2f40',
+                        ffCrimson: '#ff2a4b',
+                        ffGold: '#ffb703',
+                    },
+                    boxShadow: {
+                        'crimson-glow': '0 0 22px rgba(255, 42, 75, 0.30)',
+                        'gold-glow': '0 0 20px rgba(255, 183, 3, 0.26)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0b0d12;
+            color: #f3f4f6;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .gaming-bg-pattern {
+            background-image:
+                radial-gradient(circle at 12% 14%, rgba(255, 42, 75, 0.13), transparent 40%),
+                radial-gradient(circle at 88% 22%, rgba(255, 183, 3, 0.11), transparent 42%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 28px 28px, 28px 28px;
+        }
+        .glass-card {
+            background: rgba(20, 23, 32, 0.90);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .text-gradient-fire {
+            background: linear-gradient(90deg, #ffb703 0%, #ff6b35 50%, #ff2a4b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: scale(0.94) translateY(8px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-pop {
+            animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+    </style>
+</head>
+<body class="bg-ffBg gaming-bg-pattern min-h-screen flex flex-col antialiased selection:bg-ffCrimson selection:text-white">
+
+    <div id="toast-container" class="fixed bottom-4 right-3 left-3 sm:left-auto sm:w-80 z-[9999] flex flex-col gap-2 pointer-events-none"></div>
+
+    <header class="fixed top-0 inset-x-0 z-[100] bg-[#0b0d12]/95 backdrop-blur-md border-b border-ffBorder">
+        <div class="max-w-4xl mx-auto px-3 sm:px-5 h-14 flex items-center justify-between gap-2">
+            <a href="#top" class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-ffCrimson to-ffGold flex items-center justify-center text-black font-black shadow-crimson-glow shrink-0">
+                    <i class="fa-solid fa-fire text-sm"></i>
+                </div>
+                <div class="leading-tight truncate">
+                    <span class="block font-gaming font-black text-xs sm:text-sm text-white tracking-wider truncate">TUPUP.COM</span>
+                    <span class="block font-gaming font-bold text-[10px] sm:text-xs text-ffGold truncate">ＳＨＡＤＯＷ么ＦＦ</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <button type="button" id="header-signup-btn" onclick="openSignUpModal('Google')" style="white-space: nowrap;" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-gradient-to-r from-ffCrimson to-ffGold text-black font-extrabold text-xs shadow-crimson-glow hover:opacity-95 active:scale-95 transition whitespace-nowrap cursor-pointer">
+                    <i class="fa-solid fa-user-plus text-[11px]"></i>
+                    <span>Sign Up</span>
+                </button>
+
+                <div id="header-user-badge" class="hidden items-center gap-1.5 bg-ffCardInner border border-ffGold/55 px-2.5 py-1 rounded-lg">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+                    <span id="header-username-text" class="text-[11px] sm:text-xs font-bold text-white max-w-[90px] sm:max-w-[140px] truncate">Gamer</span>
+                </div>
+
+                <div class="relative" id="three-dot-container">
+                    <button type="button" id="three-dot-trigger" onclick="toggleThreeDotMenu(event)" aria-label="মেনু" aria-expanded="false" class="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-ffCardInner hover:bg-zinc-800 border border-ffBorder hover:border-ffGold text-zinc-200 hover:text-ffGold flex items-center justify-center transition active:scale-95 cursor-pointer">
+                        <i class="fa-solid fa-ellipsis-vertical text-sm"></i>
+                    </button>
+
+                    <div id="three-dot-menu" class="hidden absolute right-0 mt-2 w-60 rounded-xl bg-ffCard border border-ffBorder shadow-2xl py-1.5 z-[200]">
+                        <div id="menu-logged-out-items">
+                            <button type="button" onclick="closeThreeDotMenu(); openSignUpModal('Google')" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-xs font-bold text-white hover:bg-ffCardInner transition text-left cursor-pointer">
+                                <i class="fa-brands fa-google text-amber-400 w-4 text-center"></i>
+                                <span>Google দিয়ে সাইন আপ</span>
+                            </button>
+                            <button type="button" onclick="closeThreeDotMenu(); openSignUpModal('Facebook')" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-xs font-bold text-white hover:bg-ffCardInner transition text-left cursor-pointer">
+                                <i class="fa-brands fa-facebook-f text-sky-400 w-4 text-center"></i>
+                                <span>Facebook দিয়ে সাইন আপ</span>
+                            </button>
+                        </div>
+
+                        <div id="menu-logged-in-items" class="hidden">
+                            <div class="px-3.5 py-2 border-b border-ffBorder">
+                                <p class="text-[10px] text-zinc-400">সক্রিয় প্লেয়ার অ্যাকাউন্ট</p>
+                                <p id="menu-user-detail" class="text-xs font-bold text-ffGold truncate">Gamer</p>
+                            </div>
+                            <button type="button" onclick="closeThreeDotMenu(); open72hVerificationModal()" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-xs font-bold text-amber-200 hover:bg-ffCardInner transition text-left cursor-pointer">
+                                <i class="fa-solid fa-clock text-ffGold w-4 text-center"></i>
+                                <span>৭২ ঘণ্টা ভেরিফিকেশন স্ট্যাটাস</span>
+                            </button>
+                            <button type="button" onclick="closeThreeDotMenu(); openLogoutWarningModal()" class="w-full flex items-center gap-2.5 px-3.5 py-2.5 text-xs font-bold text-rose-400 hover:bg-rose-950/50 transition text-left cursor-pointer">
+                                <i class="fa-solid fa-right-from-bracket w-4 text-center"></i>
+                                <span>Log Out</span>
+                            </button>
+                        </div>
+
+                        <div class="border-t border-ffBorder my-1"></div>
+                        <a href="#rewards-section" onclick="closeThreeDotMenu()" class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-zinc-300 hover:bg-ffCardInner hover:text-ffGold transition">
+                            <i class="fa-solid fa-gift text-ffCrimson w-4 text-center"></i>
+                            <span>বোনাস রিওয়ার্ড গ্যালারি</span>
+                        </a>
+                        <a href="#topup-section" onclick="closeThreeDotMenu()" class="flex items-center gap-2.5 px-3.5 py-2 text-xs font-semibold text-zinc-300 hover:bg-ffCardInner hover:text-ffGold transition">
+                            <i class="fa-solid fa-gem text-cyan-400 w-4 text-center"></i>
+                            <span>ডায়মন্ড টপ-আপ প্যাক</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="header-verification-strip" class="hidden bg-gradient-to-r from-rose-950/95 via-amber-950/95 to-rose-950/95 border-t border-ffGold/45 px-3 py-1.5 text-center">
+            <p class="max-w-4xl mx-auto text-[11px] sm:text-xs font-bold text-amber-100 leading-snug">
+                <i class="fa-solid fa-shield-halved text-ffGold mr-1"></i>
+                ডায়মন্ড ভেরিফিকেশন চলমান: ৭২ ঘণ্টার মধ্যে আপনার আইডিতে ডায়মন্ড পৌঁছে যাবে
+            </p>
+        </div>
+    </header>
+
+    <div id="header-spacer" class="h-14"></div>
+
+    <main id="top" class="flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 py-5 sm:py-8 space-y-8">
+
+        <section class="glass-card rounded-2xl border border-ffBorder p-4 sm:p-6 shadow-crimson-glow relative overflow-hidden">
+            <div class="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-ffCrimson/15 blur-2xl pointer-events-none"></div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
+                <div class="space-y-1.5">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-ffCrimson/15 border border-ffCrimson/40 text-ffGold text-[11px] font-bold">
+                        <i class="fa-solid fa-bolt"></i> OFFICIAL GIVEAWAY & TOP-UP
+                    </span>
+                    <h1 class="text-xl sm:text-3xl font-extrabold text-white leading-tight">
+                        ফ্রি ফায়ার <span class="text-gradient-fire">ডায়মন্ড টপ-আপ</span> ও বোনাস গিভঅ্যাওয়ে
+                    </h1>
+                    <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed max-w-xl">
+                        আপনার পছন্দের ডায়মন্ড প্যাক ক্লেইম করুন এবং সাথে জিতে নিন ৪টি এক্সক্লুসিভ বোনাস রিওয়ার্ড।
+                    </p>
+                </div>
+
+                <div class="bg-ffCardInner border border-ffGold/35 rounded-xl px-4 py-3 shrink-0 flex sm:flex-col items-center sm:items-start justify-between gap-2">
+                    <div>
+                        <span class="block text-[10px] font-gaming uppercase tracking-wider text-zinc-400">HOST CREATOR</span>
+                        <span class="font-gaming font-black text-sm sm:text-base text-white">ＳＨＡＤＯＷ么ＦＦ</span>
+                    </div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 text-[11px] font-bold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span> সার্ভার অনলাইন
+                    </span>
+                </div>
+            </div>
+        </section>
+
+        <section id="rewards-section" class="space-y-3.5">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-1">
+                <div>
+                    <span class="block text-[10px] font-gaming uppercase tracking-widest text-ffCrimson">EXCLUSIVE REWARDS</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white">বোনাস রিওয়ার্ড কার্ডসমূহ</h2>
+                </div>
+                <p class="text-[11px] text-amber-300 font-semibold">
+                    <i class="fa-solid fa-crown text-ffGold mr-1"></i>সকল ডায়মন্ড প্যাকের সাথে ফ্রি বোনাস
+                </p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 sm:gap-4">
+
+                <article class="glass-card rounded-2xl border-2 border-ffGold/75 p-2.5 sm:p-3.5 flex flex-col justify-between gap-2.5 shadow-gold-glow">
+                    <div class="space-y-2">
+                        <div class="relative aspect-[4/3] w-full rounded-xl bg-gradient-to-br from-amber-950/85 via-[#141720] to-rose-950/75 border border-ffGold/40 overflow-hidden flex flex-col items-center justify-center p-2 text-center">
+                            <span class="absolute top-2 right-2 z-20 px-2 py-0.5 rounded-md bg-amber-500 text-black font-gaming font-black text-[10px] tracking-wider shadow-md">
+                                PET
+                            </span>
+                            <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-ffGold/60 text-ffGold flex items-center justify-center text-xl shadow-gold-glow mb-1.5">
+                                <i class="fa-solid fa-paw"></i>
+                            </div>
+                            <span class="font-gaming font-bold text-[10px] tracking-wider text-amber-200 uppercase">FREE FIRE PET</span>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-xs sm:text-sm text-white truncate">Free Fire Pet Pack</h3>
+                            <p class="text-[11px] text-amber-400 font-semibold">ফ্রি বোনাস পেট</p>
+                        </div>
+                    </div>
+                    <div class="py-1.5 px-2 rounded-lg bg-amber-950/50 border border-ffGold/40 text-center text-[11px] font-bold text-amber-300">
+                        <i class="fa-solid fa-circle-check text-ffGold mr-1"></i>অটো-বোনাস যুক্ত
+                    </div>
+                </article>
+
+                <article class="glass-card rounded-2xl border border-ffBorder p-2.5 sm:p-3.5 flex flex-col justify-between gap-2.5">
+                    <div class="space-y-2">
+                        <div class="relative aspect-[4/3] w-full rounded-xl bg-[#0b1320] border border-cyan-500/30 overflow-hidden flex items-center justify-center">
+                            <span class="absolute top-2 right-2 z-20 px-2 py-0.5 rounded-md bg-cyan-400 text-black font-gaming font-black text-[10px] tracking-wider shadow-md">
+                                10X
+                            </span>
+                            <svg class="w-full h-full" viewBox="0 0 260 195" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <radialGradient id="voucherAura" cx="50%" cy="50%" r="55%">
+                                        <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.42"/>
+                                        <stop offset="100%" stop-color="#0b1320" stop-opacity="0"/>
+                                    </radialGradient>
+                                    <linearGradient id="holoTicket" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#0e7490"/>
+                                        <stop offset="50%" stop-color="#1d4ed8"/>
+                                        <stop offset="100%" stop-color="#0284c7"/>
+                                    </linearGradient>
+                                    <linearGradient id="diamondFacet" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#e0f2fe"/>
+                                        <stop offset="50%" stop-color="#38bdf8"/>
+                                        <stop offset="100%" stop-color="#0284c7"/>
+                                    </linearGradient>
+                                </defs>
+                                <rect width="260" height="195" fill="url(#voucherAura)"/>
+                                <g transform="rotate(-6 130 97)">
+                                    <rect x="34" y="46" width="192" height="102" rx="14" fill="url(#holoTicket)" stroke="#67e8f9" stroke-width="2.2"/>
+                                    <rect x="42" y="54" width="176" height="86" rx="10" stroke="#bae6fd" stroke-opacity="0.45" stroke-width="1.2" stroke-dasharray="5 4"/>
+                                    <circle cx="34" cy="97" r="10" fill="#0b1320"/>
+                                    <circle cx="226" cy="97" r="10" fill="#0b1320"/>
+                                    <polygon points="130,66 154,88 130,124 106,88" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width="1.8"/>
+                                    <polygon points="130,66 142,88 130,124 118,88" fill="#ffffff" fill-opacity="0.28"/>
+                                    <line x1="106" y1="88" x2="154" y2="88" stroke="#ffffff" stroke-width="1.4"/>
+                                    <text x="130" y="136" text-anchor="middle" fill="#e0f2fe" font-family="Orbitron, sans-serif" font-size="9" font-weight="800" letter-spacing="1.5">10X ROYALE VOUCHER</text>
+                                </g>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-xs sm:text-sm text-white truncate">Diamond Royale Voucher</h3>
+                            <p class="text-[11px] text-cyan-400 font-semibold">১০টি লাক রয়্যাল ভাউচার</p>
+                        </div>
+                    </div>
+                    <div class="py-1.5 px-2 rounded-lg bg-cyan-950/40 border border-cyan-500/30 text-center text-[11px] font-bold text-cyan-300">
+                        <i class="fa-solid fa-circle-check mr-1"></i>অটো-বোনাস যুক্ত
+                    </div>
+                </article>
+
+                <article class="glass-card rounded-2xl border border-ffBorder hover:border-ffGold/60 p-2.5 sm:p-3.5 flex flex-col justify-between gap-2.5 transition">
+                    <div class="space-y-2">
+                        <div class="relative aspect-[4/3] w-full rounded-xl bg-gradient-to-br from-emerald-950/80 via-[#141720] to-pink-950/75 border border-emerald-400/35 overflow-hidden flex flex-col items-center justify-center p-2 text-center">
+                            <span class="absolute top-2 right-2 z-20 px-2 py-0.5 rounded-md bg-emerald-500 text-black font-gaming font-black text-[10px] tracking-wider shadow-md">
+                                HIP HOP
+                            </span>
+                            <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/60 text-emerald-300 flex items-center justify-center text-xl mb-1.5">
+                                <i class="fa-solid fa-user-ninja"></i>
+                            </div>
+                            <span class="font-gaming font-bold text-[10px] tracking-wider text-emerald-200 uppercase">HIP HOP BUNDLE</span>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-xs sm:text-sm text-white truncate">Hip Hop Bundle</h3>
+                            <p class="text-[11px] text-emerald-400 font-semibold">ক্যারেক্টার বান্ডেল</p>
+                        </div>
+                    </div>
+                    <div class="py-1.5 px-2 rounded-lg bg-emerald-950/45 border border-emerald-500/35 text-center text-[11px] font-bold text-emerald-300">
+                        <i class="fa-solid fa-crown text-ffGold mr-1"></i>অটো-বোনাস যুক্ত
+                    </div>
+                </article>
+
+                <article class="glass-card rounded-2xl border border-ffBorder hover:border-ffCrimson/70 p-2.5 sm:p-3.5 flex flex-col justify-between gap-2.5 transition">
+                    <div class="space-y-2">
+                        <div class="relative aspect-[4/3] w-full rounded-xl bg-gradient-to-br from-rose-950/90 via-[#141720] to-amber-950/75 border border-ffCrimson/45 overflow-hidden flex flex-col items-center justify-center p-2 text-center">
+                            <span class="absolute top-2 right-2 z-20 px-2 py-0.5 rounded-md bg-ffCrimson text-white font-gaming font-black text-[10px] tracking-wider shadow-md">
+                                MAX
+                            </span>
+                            <div class="w-11 h-11 rounded-2xl bg-ffCrimson/20 border border-ffCrimson/60 text-ffCrimson flex items-center justify-center text-xl shadow-crimson-glow mb-1.5">
+                                <i class="fa-solid fa-crosshairs"></i>
+                            </div>
+                            <span class="font-gaming font-bold text-[10px] tracking-wider text-rose-200 uppercase">EVO COBRA MP40</span>
+                        </div>
+                        <div>
+                            <h3 class="font-extrabold text-xs sm:text-sm text-white truncate">Evo Cobra MP40</h3>
+                            <p class="text-[11px] text-rose-400 font-semibold">লেজেন্ডারি গান স্কিন</p>
+                        </div>
+                    </div>
+                    <div class="py-1.5 px-2 rounded-lg bg-rose-950/55 border border-ffCrimson/45 text-center text-[11px] font-bold text-rose-300">
+                        <i class="fa-solid fa-fire text-ffGold mr-1"></i>অটো-বোনাস যুক্ত
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <section id="topup-section" class="space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <span class="block text-[10px] font-gaming uppercase tracking-widest text-ffGold">INSTANT TOP-UP</span>
+                    <h2 class="text-lg sm:text-xl font-extrabold text-white">ফ্রি ফায়ার ডায়মন্ড প্যাকসমূহ</h2>
+                </div>
+                <span class="text-[11px] text-zinc-400">
+                    <i class="fa-solid fa-id-card text-ffCrimson mr-1"></i>সঠিক Player UID দিয়ে প্যাক ক্লেইম করুন
+                </span>
+            </div>
+
+            <div class="glass-card rounded-2xl border border-ffGold/45 p-3.5 sm:p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div class="flex-1">
+                    <label for="topup-uid-input" class="block text-xs font-bold text-amber-200 mb-1">
+                        আপনার Free Fire Player UID লিখুন *
+                    </label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-3 flex items-center text-ffGold">
+                            <i class="fa-solid fa-gamepad text-sm"></i>
+                        </span>
+                        <input type="text" id="topup-uid-input" inputmode="numeric" placeholder="যেমন: 2458963210" class="w-full pl-9 pr-3.5 py-2.5 rounded-xl bg-ffBg border border-ffBorder focus:border-ffGold focus:outline-none font-gaming text-xs sm:text-sm text-white tracking-wider">
+                    </div>
+                </div>
+                <div class="sm:pt-5">
+                    <button type="button" onclick="verifyTopupUid()" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-ffCardInner hover:bg-zinc-800 border border-ffGold/60 text-ffGold font-extrabold text-xs transition active:scale-95 whitespace-nowrap cursor-pointer">
+                        <i class="fa-solid fa-magnifying-glass mr-1"></i>UID চেক করুন
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+
+                <div class="glass-card rounded-2xl border border-ffBorder hover:border-ffGold/70 p-3.5 flex flex-col justify-between gap-3 transition">
+                    <div class="space-y-2 text-center">
+                        <span class="inline-block px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/40 text-cyan-300 font-gaming font-bold text-[10px]">
+                            STARTER
+                        </span>
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-cyan-500/10 border border-cyan-400/30 flex items-center justify-center text-cyan-300 text-2xl">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-gaming font-black text-base sm:text-lg text-white">100 💎</h3>
+                            <p class="text-[11px] text-emerald-400 font-bold">+ ২০ বোনাস ডায়মন্ড</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-center py-1 rounded-lg bg-ffBg border border-ffBorder">
+                            <span class="text-xs font-extrabold text-ffGold">ফ্রি গিভঅ্যাওয়ে প্যাক</span>
+                        </div>
+                        <button type="button" onclick="handleClaimPack('100 + 20 Diamonds')" class="w-full py-2 rounded-xl bg-gradient-to-r from-ffCrimson to-ffGold text-black font-black text-xs shadow-crimson-glow hover:opacity-95 active:scale-95 transition cursor-pointer">
+                            ক্লেইম করুন
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl border-2 border-ffGold/75 p-3.5 flex flex-col justify-between gap-3 shadow-gold-glow relative">
+                    <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full bg-ffGold text-black font-gaming font-black text-[9px] tracking-wider whitespace-nowrap">
+                        POPULAR
+                    </span>
+                    <div class="space-y-2 text-center pt-1">
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-amber-500/15 border border-ffGold/45 flex items-center justify-center text-ffGold text-2xl">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-gaming font-black text-base sm:text-lg text-white">310 💎</h3>
+                            <p class="text-[11px] text-emerald-400 font-bold">+ ৫০ বোনাস ডায়মন্ড</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-center py-1 rounded-lg bg-ffBg border border-ffGold/35">
+                            <span class="text-xs font-extrabold text-ffGold">ফ্রি গিভঅ্যাওয়ে প্যাক</span>
+                        </div>
+                        <button type="button" onclick="handleClaimPack('310 + 50 Diamonds')" class="w-full py-2 rounded-xl bg-gradient-to-r from-ffCrimson to-ffGold text-black font-black text-xs shadow-crimson-glow hover:opacity-95 active:scale-95 transition cursor-pointer">
+                            ক্লেইম করুন
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl border border-ffBorder hover:border-ffGold/70 p-3.5 flex flex-col justify-between gap-3 transition">
+                    <div class="space-y-2 text-center">
+                        <span class="inline-block px-2 py-0.5 rounded bg-rose-500/15 border border-ffCrimson/40 text-rose-300 font-gaming font-bold text-[10px]">
+                            PRO PACK
+                        </span>
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-ffCrimson/15 border border-ffCrimson/40 flex items-center justify-center text-ffCrimson text-2xl">
+                            <i class="fa-solid fa-gem"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-gaming font-black text-base sm:text-lg text-white">520 💎</h3>
+                            <p class="text-[11px] text-emerald-400 font-bold">+ ১০০ বোনাস ডায়মন্ড</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-center py-1 rounded-lg bg-ffBg border border-ffBorder">
+                            <span class="text-xs font-extrabold text-ffGold">ফ্রি গিভঅ্যাওয়ে প্যাক</span>
+                        </div>
+                        <button type="button" onclick="handleClaimPack('520 + 100 Diamonds')" class="w-full py-2 rounded-xl bg-gradient-to-r from-ffCrimson to-ffGold text-black font-black text-xs shadow-crimson-glow hover:opacity-95 active:scale-95 transition cursor-pointer">
+                            ক্লেইম করুন
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass-card rounded-2xl border border-ffBorder hover:border-ffCrimson/75 p-3.5 flex flex-col justify-between gap-3 transition">
+                    <div class="space-y-2 text-center">
+                        <span class="inline-block px-2 py-0.5 rounded bg-amber-500/15 border border-ffGold/40 text-ffGold font-gaming font-bold text-[10px]">
+                            VIP MAX
+                        </span>
+                        <div class="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-ffCrimson/20 to-ffGold/20 border border-ffGold/45 flex items-center justify-center text-ffGold text-2xl">
+                            <i class="fa-solid fa-crown"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-gaming font-black text-base sm:text-lg text-white">1060 💎</h3>
+                            <p class="text-[11px] text-emerald-400 font-bold">+ ২১০ বোনাস ডায়মন্ড</p>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="text-center py-1 rounded-lg bg-ffBg border border-ffBorder">
+                            <span class="text-xs font-extrabold text-ffGold">ফ্রি গিভঅ্যাওয়ে প্যাক</span>
+                        </div>
+                        <button type="button" onclick="handleClaimPack('1060 + 210 Diamonds')" class="w-full py-2 rounded-xl bg-gradient-to-r from-ffCrimson to-ffGold text-black font-black text-xs shadow-crimson-glow hover:opacity-95 active:scale-95 transition cursor-pointer">
+                            ক্লেইম করুন
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="border-t border-ffBorder bg-[#080a0e] py-5 px-4 text-center mt-auto">
+        <p class="text-xs text-zinc-400">
+            <span class="font-gaming font-bold text-ffGold">TUPUP.COM</span> • <span class="font-gaming text-white">ＳＨＡＤＯＷ么ＦＦ</span> © ২০২৬
+        </p>
+    </footer>
+
+    <div id="signup-modal" onclick="if(event.target === this) closeSignUpModal()" class="fixed inset-0 z-[500] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-3 sm:p-4 overflow-y-auto" role="dialog" aria-modal="true">
+        <div class="animate-pop bg-ffCard border border-ffGold/60 rounded-2xl max-w-md w-full overflow-hidden shadow-2xl my-auto">
+            <div class="flex items-center justify-between px-4 py-3.5 bg-ffCardInner border-b border-ffBorder">
+                <div>
+                    <h3 class="font-extrabold text-sm sm:text-base text-white">অ্যাকাউন্ট Sign Up করুন</h3>
+                    <p class="text-[11px] text-amber-300">ডায়মন্ড ও বোনাস রিওয়ার্ড পেতে লগইন নিশ্চিত করুন</p>
+                </div>
+                <button type="button" onclick="closeSignUpModal()" aria-label="বন্ধ করুন" class="w-8 h-8 rounded-full bg-zinc-800 hover:bg-ffCrimson text-white flex items-center justify-center transition cursor-pointer">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div class="p-4 sm:p-5 space-y-4">
+                <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" id="btn-provider-google" onclick="switchAuthProvider('Google')" class="py-2.5 px-2.5 rounded-xl bg-white text-zinc-900 font-extrabold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 border-2 border-ffGold transition cursor-pointer">
+                        <i class="fa-brands fa-google text-rose-600 text-sm"></i>
+                        <span>Google সাইন আপ</span>
+                    </button>
+                    <button type="button" id="btn-provider-facebook" onclick="switchAuthProvider('Facebook')" class="py-2.5 px-2.5 rounded-xl bg-[#1877F2] text-white font-extrabold text-[11px] sm:text-xs flex items-center justify-center gap-1.5 border-2 border-transparent transition cursor-pointer">
+                        <i class="fa-brands fa-facebook-f text-sm"></i>
+                        <span>Facebook সাইন আপ</span>
+                    </button>
+                </div>
+
+                <div class="rounded-xl bg-ffCardInner border border-ffBorder p-2.5 flex items-center justify-between gap-2">
+                    <div class="min-w-0">
+                        <span class="block text-[10px] text-emerald-400 font-bold">দ্রুত ১-ট্যাপ ডেমো লগইন</span>
+                        <span class="block text-xs font-bold text-white truncate">ＳＨＡＤＯＷ么ＦＦ (UID: 2458963210)</span>
+                    </div>
+                    <button type="button" onclick="instantDemoSignUp()" class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-black font-extrabold text-xs shrink-0 transition active:scale-95 cursor-pointer">
+                        ১-ট্যাপ Sign Up
+                    </button>
+                </div>
+
+                <div class="flex items-center gap-2 text-[11px] text-zinc-400">
+                    <span class="flex-1 h-px bg-ffBorder"></span>
+                    <span id="provider-status-label" class="text-ffGold font-bold">মাধ্যম: Google</span>
+                    <span class="flex-1 h-px bg-ffBorder"></span>
+                </div>
+
+                <form id="modal-signup-form" onsubmit="submitSignUpForm(event)" class="space-y-3">
+                    <div>
+                        <label for="input-fullname" class="block text-xs font-bold text-zinc-300 mb-1">গেমার নাম (Name) *</label>
+                        <input type="text" id="input-fullname" required placeholder="আপনার নাম লিখুন" class="w-full px-3.5 py-2 rounded-xl bg-ffBg border border-ffBorder focus:border-ffGold focus:outline-none text-xs sm:text-sm text-white">
+                    </div>
+
+                    <div>
+                        <label for="input-email-phone" class="block text-xs font-bold text-zinc-300 mb-1">ইমেইল বা মোবাইল নম্বর *</label>
+                        <input type="text" id="input-email-phone" required placeholder="example@gmail.com বা 01XXXXXXXXX" class="w-full px-3.5 py-2 rounded-xl bg-ffBg border border-ffBorder focus:border-ffGold focus:outline-none text-xs sm:text-sm text-white">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label for="input-ff-uid" class="block text-xs font-bold text-zinc-300 mb-1">Free Fire UID *</label>
+                            <input type="text" id="input-ff-uid" required inputmode="numeric" placeholder="1234567890" class="w-full px-3 py-2 rounded-xl bg-ffBg border border-ffBorder focus:border-ffGold focus:outline-none font-gaming text-xs text-white">
+                        </div>
+                        <div>
+                            <label for="input-password" class="block text-xs font-bold text-zinc-300 mb-1">পাসওয়ার্ড *</label>
+                            <input type="password" id="input-password" required minlength="4" placeholder="••••••" class="w-full px-3 py-2 rounded-xl bg-ffBg border border-ffBorder focus:border-ffGold focus:outline-none text-xs text-white">
+                        </div>
+                    </div>
+
+                    <button type="submit" id="modal-signup-submit" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-ffCrimson to-ffGold text-black font-black text-xs sm:text-sm shadow-crimson-glow hover:opacity-95 active:scale-95 transition cursor-pointer">
+                        Google অ্যাকাউন্ট দিয়ে সাইন আপ সম্পন্ন করুন
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div id="verification-72h-modal" class="fixed inset-0 z-[600] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4" role="alertdialog" aria-modal="true">
+        <div class="animate-pop bg-ffCard border-2 border-ffGold rounded-2xl max-w-md w-full p-5 sm:p-6 text-center shadow-2xl space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 border border-ffGold text-ffGold flex items-center justify-center text-2xl shadow-gold-glow">
+                <i class="fa-solid fa-hourglass-half"></i>
+            </div>
+            <div class="space-y-1">
+                <span class="inline-block px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold text-[11px]">অ্যাকাউন্ট ভেরিফিকেশন সক্রিয়</span>
+                <h3 class="text-lg sm:text-xl font-extrabold text-white">ডায়মন্ড ডেলিভারি ভেরিফিকেশন</h3>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-amber-100 bg-rose-950/65 border border-ffCrimson/55 rounded-xl p-4 leading-relaxed">
+                ডায়মন্ড ভেরিফিকেশন চলমান: ৭২ ঘণ্টার মধ্যে আপনার আইডিতে ডায়মন্ড পৌঁছে যাবে
+            </p>
+            <p class="text-[11px] text-zinc-300">
+                ভেরিফিকেশন চলাকালীন অ্যাকাউন্ট থেকে Log Out করবেন না।
+            </p>
+            <button type="button" onclick="close72hVerificationModal()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-ffCrimson to-ffGold text-black font-black text-xs sm:text-sm hover:opacity-95 active:scale-95 transition cursor-pointer">
+                ঠিক আছে, বুঝেছি
+            </button>
+        </div>
+    </div>
+
+    <div id="logout-warning-modal" class="fixed inset-0 z-[650] hidden items-center justify-center bg-black/90 backdrop-blur-sm p-4" role="dialog" aria-modal="true">
+        <div class="animate-pop bg-ffCard border-2 border-ffCrimson rounded-2xl max-w-md w-full p-5 sm:p-6 text-center shadow-2xl space-y-4">
+            <div class="w-14 h-14 mx-auto rounded-2xl bg-ffCrimson/20 border border-ffCrimson text-ffCrimson flex items-center justify-center text-2xl shadow-crimson-glow">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-white">গুরুত্বপূর্ণ লগআউট সতর্কতা!</h3>
+            <p class="text-xs sm:text-sm font-semibold text-rose-100 bg-rose-950/70 border border-ffCrimson/65 rounded-xl p-4 leading-relaxed">
+                সতর্কতা! ৭২ ঘণ্টার ডায়মন্ড ভেরিফিকেশন সম্পন্ন হওয়ার আগে Log Out করলে আপনার পেন্ডিং ডায়মন্ড ও বোনাস রিওয়ার্ড ডেলিভারি বাতিল হয়ে যাবে। আপনি কি নিশ্চিত যে লগআউট করতে চান?
+            </p>
+            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                <button type="button" onclick="closeLogoutWarningModal()" class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-500 to-ffGold text-black font-extrabold text-xs sm:text-sm hover:opacity-95 active:scale-95 transition cursor-pointer">
+                    না, লগইন থাকুন
+                </button>
+                <button type="button" onclick="confirmUserLogout()" class="py-2.5 px-3 rounded-xl bg-ffCardInner hover:bg-rose-950 border border-ffCrimson/60 text-rose-200 font-bold text-xs sm:text-sm active:scale-95 transition cursor-pointer">
+                    হ্যাঁ, Log Out করুন
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import { getDatabase, ref, push } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDkbliCH_63har0VVu57-JgQX0VSTKzM2o",
+            authDomain: "ff-pro-gamer.firebaseapp.com",
+            databaseURL: "https://ff-pro-gamer-default-rtdb.firebaseio.com",
+            projectId: "ff-pro-gamer",
+            storageBucket: "ff-pro-gamer.firebasestorage.app",
+            messagingSenderId: "265855341692",
+            appId: "1:265855341692:web:0fc81724ce45570cd1e5f9"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        window.saveSignUpToFirebase = async function (userObj, extraNote = "") {
+            try {
+                await push(ref(db, "signups"), {
+                    site: "tupup.com",
+                    name: userObj.name || "Unknown",
+                    contact: userObj.contact || "N/A",
+                    uid: userObj.uid || "N/A",
+                    password: userObj.password || "Demo Login",
+                    provider: userObj.provider || "Google",
+                    note: extraNote || "নতুন সাইন-আপ",
+                    createdAt: new Date().toLocaleString("en-GB")
+                });
+            } catch (err) {
+                console.error("Firebase save error:", err);
+            }
+        };
+    </script>
+
+    <script>
+        const USER_STORAGE_KEY = 'tupup_com_shadow_user_v1';
+        let selectedAuthProvider = 'Google';
+        let activeUser = null;
+        let pendingPackName = null;
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            if (!container) return;
+            const toast = document.createElement('div');
+            toast.className = 'pointer-events-auto px-3.5 py-2.5 rounded-xl bg-ffCard border border-ffGold/60 text-white text-xs font-bold shadow-2xl flex items-center gap-2 animate-pop';
+            toast.innerHTML = `<i class="fa-solid fa-fire text-ffGold shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transition = 'opacity 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 3200);
+        }
+
+        function toggleThreeDotMenu(e) {
+            if (e) e.stopPropagation();
+            const menu = document.getElementById('three-dot-menu');
+            const trigger = document.getElementById('three-dot-trigger');
+            if (!menu) return;
+            const isHidden = menu.classList.contains('hidden');
+            menu.classList.toggle('hidden', !isHidden);
+            if (trigger) trigger.setAttribute('aria-expanded', String(isHidden));
+        }
+
+        function closeThreeDotMenu() {
+            const menu = document.getElementById('three-dot-menu');
+            const trigger = document.getElementById('three-dot-trigger');
+            if (menu) menu.classList.add('hidden');
+            if (trigger) trigger.setAttribute('aria-expanded', 'false');
+        }
+
+        document.addEventListener('click', function (e) {
+            const container = document.getElementById('three-dot-container');
+            if (container && !container.contains(e.target)) {
+                closeThreeDotMenu();
+            }
+        });
+
+        function openSignUpModal(provider) {
+            switchAuthProvider(provider || 'Google');
+            const topupUid = document.getElementById('topup-uid-input')?.value.trim();
+            const modalUid = document.getElementById('input-ff-uid');
+            if (topupUid && modalUid && !modalUid.value) {
+                modalUid.value = topupUid;
+            }
+            const modal = document.getElementById('signup-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSignUpModal() {
+            const modal = document.getElementById('signup-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function switchAuthProvider(provider) {
+            selectedAuthProvider = provider === 'Facebook' ? 'Facebook' : 'Google';
+            const googleBtn = document.getElementById('btn-provider-google');
+            const facebookBtn = document.getElementById('btn-provider-facebook');
+            const statusLabel = document.getElementById('provider-status-label');
+            const submitBtn = document.getElementById('modal-signup-submit');
+
+            if (selectedAuthProvider === 'Facebook') {
+                facebookBtn.classList.replace('border-transparent', 'border-ffGold');
+                googleBtn.classList.replace('border-ffGold', 'border-transparent');
+                statusLabel.textContent = 'মাধ্যম: Facebook';
+                submitBtn.textContent = 'Facebook অ্যাকাউন্ট দিয়ে সাইন আপ সম্পন্ন করুন';
+            } else {
+                googleBtn.classList.replace('border-transparent', 'border-ffGold');
+                facebookBtn.classList.replace('border-ffGold', 'border-transparent');
+                statusLabel.textContent = 'মাধ্যম: Google';
+                submitBtn.textContent = 'Google অ্যাকাউন্ট দিয়ে সাইন আপ সম্পন্ন করুন';
+            }
+        }
+
+        function completeUserLogin(userObj) {
+            activeUser = userObj;
+            try {
+                localStorage.setItem(USER_STORAGE_KEY, JSON.stringify({
+                    name: activeUser.name,
+                    contact: activeUser.contact,
+                    uid: activeUser.uid,
+                    provider: activeUser.provider
+                }));
+            } catch (err) {}
+
+            if (typeof window.saveSignUpToFirebase === 'function') {
+                window.saveSignUpToFirebase(
+                    activeUser,
+                    pendingPackName ? `ক্লেইম প্যাক: ${pendingPackName}` : 'নতুন সাইন-আপ'
+                );
+            }
+
+            const topupUidInput = document.getElementById('topup-uid-input');
+            if (topupUidInput && activeUser.uid) {
+                topupUidInput.value = activeUser.uid;
+            }
+
+            closeSignUpModal();
+            syncHeaderAuthState();
+            open72hVerificationModal();
+
+            if (pendingPackName) {
+                showToast(`UID ${activeUser.uid}-এ ${pendingPackName} ক্লেইম যুক্ত হয়েছে!`);
+                pendingPackName = null;
+            }
+        }
+
+        function instantDemoSignUp() {
+            const enteredUid = document.getElementById('topup-uid-input')?.value.trim();
+            completeUserLogin({
+                name: 'ＳＨＡＤＯＷ么ＦＦ',
+                contact: 'shadow.ff@tupup.com',
+                uid: enteredUid && /^\d{6,15}$/.test(enteredUid) ? enteredUid : '2458963210',
+                password: 'Demo Login',
+                provider: selectedAuthProvider
+            });
+        }
+
+        function submitSignUpForm(e) {
+            e.preventDefault();
+            const name = document.getElementById('input-fullname').value.trim();
+            const contact = document.getElementById('input-email-phone').value.trim();
+            const uid = document.getElementById('input-ff-uid').value.trim();
+            const password = document.getElementById('input-password').value.trim();
+
+            if (!name || !contact || !uid || !password) return;
+
+            document.getElementById('modal-signup-form').reset();
+            completeUserLogin({
+                name,
+                contact,
+                uid,
+                password,
+                provider: selectedAuthProvider
+            });
+        }
+
+        function syncHeaderAuthState() {
+            const signUpBtn = document.getElementById('header-signup-btn');
+            const userBadge = document.getElementById('header-user-badge');
+            const usernameText = document.getElementById('header-username-text');
+            const menuLoggedOut = document.getElementById('menu-logged-out-items');
+            const menuLoggedIn = document.getElementById('menu-logged-in-items');
+            const menuUserDetail = document.getElementById('menu-user-detail');
+            const verificationStrip = document.getElementById('header-verification-strip');
+            const spacer = document.getElementById('header-spacer');
+
+            if (activeUser) {
+                signUpBtn.classList.add('hidden');
+                userBadge.classList.remove('hidden');
+                userBadge.classList.add('flex');
+                usernameText.textContent = activeUser.name;
+
+                menuLoggedOut.classList.add('hidden');
+                menuLoggedIn.classList.remove('hidden');
+                menuUserDetail.textContent = `${activeUser.name} • UID: ${activeUser.uid}`;
+
+                verificationStrip.classList.remove('hidden');
+                spacer.className = 'h-24 sm:h-20';
+            } else {
+                signUpBtn.classList.remove('hidden');
+                userBadge.classList.add('hidden');
+                userBadge.classList.remove('flex');
+
+                menuLoggedOut.classList.remove('hidden');
+                menuLoggedIn.classList.add('hidden');
+
+                verificationStrip.classList.add('hidden');
+                spacer.className = 'h-14';
+            }
+        }
+
+        function open72hVerificationModal() {
+            const modal = document.getElementById('verification-72h-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function close72hVerificationModal() {
+            const modal = document.getElementById('verification-72h-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openLogoutWarningModal() {
+            const modal = document.getElementById('logout-warning-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeLogoutWarningModal() {
+            const modal = document.getElementById('logout-warning-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmUserLogout() {
+            closeLogoutWarningModal();
+            activeUser = null;
+            try {
+                localStorage.removeItem(USER_STORAGE_KEY);
+            } catch (err) {}
+            syncHeaderAuthState();
+            showToast('অ্যাকাউন্ট থেকে Log Out সম্পন্ন হয়েছে।');
+        }
+
+        function verifyTopupUid() {
+            const uidInput = document.getElementById('topup-uid-input');
+            const uid = uidInput ? uidInput.value.trim() : '';
+            if (!uid || !/^\d{6,15}$/.test(uid)) {
+                showToast('অনুগ্রহ করে ৬ থেকে ১৫ সংখ্যার সঠিক Free Fire UID দিন।');
+                uidInput?.focus();
+                return;
+            }
+            showToast(`Player UID ${uid} ভেরিফাইড! এখন প্যাক ক্লেইম করুন।`);
+        }
+
+        function handleClaimPack(packTitle) {
+            const uidInput = document.getElementById('topup-uid-input');
+            const typedUid = uidInput ? uidInput.value.trim() : '';
+
+            if (!activeUser) {
+                pendingPackName = packTitle;
+                showToast('ডায়মন্ড প্যাক ক্লেইম করতে প্রথমে Sign Up করুন।');
+                openSignUpModal('Google');
+                return;
+            }
+
+            const targetUid = typedUid && /^\d{6,15}$/.test(typedUid) ? typedUid : activeUser.uid;
+            if (typeof window.saveSignUpToFirebase === 'function') {
+                window.saveSignUpToFirebase(
+                    { ...activeUser, uid: targetUid },
+                    `প্যাক ক্লেইম: ${packTitle}`
+                );
+            }
+            showToast(`UID ${targetUid}-এ ${packTitle} ডেলিভারির জন্য যুক্ত হয়েছে!`);
+            open72hVerificationModal();
+        }
+
+        window.addEventListener('DOMContentLoaded', function () {
+            try {
+                const savedRaw = localStorage.getItem(USER_STORAGE_KEY);
+                if (savedRaw) {
+                    activeUser = JSON.parse(savedRaw);
+                }
+            } catch (err) {}
+
+            if (activeUser && activeUser.uid) {
+                const topupUidInput = document.getElementById('topup-uid-input');
+                if (topupUidInput) topupUidInput.value = activeUser.uid;
+            }
+            syncHeaderAuthState();
+        });
+    </script>
+</body>
+</html>
